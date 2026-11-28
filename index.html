@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191c">
+  <title>Mi Garaje · Portafolio de Javier Canseco</title>
+  <style>
+    :root {color-scheme:dark;--bg:#10191c;--panel:#162327;--line:#35454a;--ink:#f4f1e8;--muted:#b5c4c5;--teal:#8ce3cb;--gold:#f1c77d;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,"Helvetica Neue",Arial,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}a{color:inherit;text-decoration:none}button,select,input{font:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+    [hidden]{display:none!important}.frame{max-width:1190px;margin:auto;padding:0 clamp(20px,5vw,70px)}
+    header{border-bottom:1px solid var(--line)}.nav,.signature,.mode,.actions,.section-top,.filters,.gauge-caption,.footer{display:flex;align-items:center}
+    .nav{min-height:72px;justify-content:space-between;gap:16px}.signature{gap:12px;font-weight:680}
+    .monogram{background:var(--teal);color:#0b211d;border-radius:7px;width:35px;height:35px;display:grid;place-items:center;font-size:17px;font-weight:850;letter-spacing:-.08em}
+    .mode,.overline,.tick,.gauge-caption,.labelstamp,.footer small{font:600 .71rem/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}.mode{color:var(--muted);gap:9px}.dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+    .hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(32px,6vw,88px);padding:clamp(48px,6.5vw,95px) 0}
+    .overline{color:var(--teal);margin:0 0 18px}.hero h1{font-size:clamp(4.05rem,8.4vw,7.6rem);line-height:.91;letter-spacing:-.083em;margin:0 0 21px;font-weight:650}
+    .hero h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.095em;color:var(--teal)}
+    .hero h2{font-size:clamp(1.2rem,2.1vw,1.72rem);font-weight:530;letter-spacing:-.04em;margin:0 0 9px}
+    .lead{margin:0;max-width:39ch;color:var(--muted);line-height:1.62}.actions{margin-top:26px;gap:15px;flex-wrap:wrap}.button,button{cursor:pointer}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:43px;background:var(--teal);color:#09271e;padding:10px 18px;border:1px solid transparent;border-radius:8px;font-size:.9rem;font-weight:700}
+    .button:hover{background:#b0efde}.ghost{color:var(--ink);background:transparent;border:1px solid var(--line)}.ghost:hover{background:#213035}
+    .instrument{background:radial-gradient(ellipse at 50% 20%,#294442 0,transparent 68%),linear-gradient(135deg,#1c2c2e,#142023);border:1px solid #415754;border-radius:19px;position:relative;padding:20px 24px 14px;overflow:hidden}
+    .instrument:before{content:"";position:absolute;inset:0;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#030b0c 3px 4px);pointer-events:none}
+    .gauge-caption{position:relative;justify-content:space-between;color:#c5d4d1;gap:10px}.gauge-caption span:last-child{color:var(--teal)}.gauge{display:block;width:100%;max-width:365px;margin:7px auto 0;position:relative;overflow:visible}
+    .gauge .track,.gauge .fill{fill:none;stroke-width:9;stroke-linecap:round}.track{stroke:#394d4c}.fill{stroke:var(--teal)}.needle{stroke:var(--gold);stroke-width:3;stroke-linecap:round}.gauge text{fill:var(--muted);font:10px var(--mono)}
+    .meter-value{position:relative;text-align:center;font:600 clamp(1.65rem,3vw,2.8rem)/1 var(--sans);letter-spacing:-.05em;margin:-10px 0 6px}.meter-value small{font:500 .8rem var(--mono);color:var(--muted);letter-spacing:0;margin-left:5px}
+    .instrument>p:last-child{text-align:center;position:relative;color:var(--muted);font-size:.76rem;margin:0 0 3px}
+    .demo{border-top:1px solid var(--line);padding:clamp(30px,5vw,60px) 0;scroll-margin-top:20px}.section-top{align-items:flex-end;justify-content:space-between;gap:18px}.section-top h2{margin:0;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1;letter-spacing:-.055em;font-weight:600}
+    .section-top .overline{margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+    .stat span{color:var(--muted);font-size:.84rem}.stat strong{display:block;font-size:clamp(1.35rem,2.7vw,2.2rem);letter-spacing:-.05em;line-height:1.35;font-variant-numeric:tabular-nums}.stat strong small{font:500 .8rem var(--mono);color:var(--muted)}
+    .filters{gap:7px;flex-wrap:wrap;margin:5px 0 15px}.filter{color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:.83rem}.filter[aria-pressed=true]{background:#224038;color:#b3f2df;border-color:#456d5e}
+    .history{list-style:none;margin:0;padding:0}.entry{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:13px;align-items:center;padding:15px 3px;border-top:1px solid var(--line)}.entry:last-child{border-bottom:1px solid var(--line)}
+    .iconbox{display:grid;place-items:center;width:40px;height:40px;border:1px solid #36594e;background:#1b342d;color:var(--teal);border-radius:10px}.iconbox.service{background:#322e25;color:var(--gold);border-color:#514937}.iconbox svg{width:21px;height:21px}
+    .entry b{font-weight:590;overflow-wrap:anywhere}.entry small{display:block;color:var(--muted);font-size:.78rem}.entry .right{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.hint{font-size:.84rem;color:var(--muted);margin:15px 0 0}
+    .footer{justify-content:space-between;gap:12px;color:var(--muted);padding:23px 0 36px;border-top:1px solid var(--line)}.footer a{font-size:.83rem}.footer a:hover{text-decoration:underline}
+    dialog{width:min(440px,calc(100% - 30px));color:var(--ink);background:#19282c;border:1px solid #4b6464;border-radius:16px;padding:24px;max-height:90dvh;overflow:auto}dialog::backdrop{background:rgba(2,10,12,.8)}dialog h2{letter-spacing:-.04em;font-size:1.7rem;margin:0 0 3px}dialog p{margin:0 0 17px;color:var(--muted);font-size:.88rem}
+    form label{display:grid;gap:5px;font-size:.85rem;font-weight:600;margin:0 0 12px}input,select{width:100%;min-width:0;background:var(--bg);color:var(--ink);border:1px solid #566668;border-radius:6px;padding:8px 10px;line-height:1.4}form .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.button.ghost{background:transparent;border-color:var(--line);color:var(--muted)}.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+    .notice{color:var(--teal);min-height:1.2em;font-size:.85rem}.notice:empty{display:none}.error{color:#ffb5a9;font-size:.85rem}.a11y{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}.skip:focus{position:relative;width:auto;height:auto;clip:auto}
+    @media(max-width:760px){.hero{gap:24px}.instrument{padding:14px}.hero h1{font-size:clamp(3.5rem,8.4vw,5rem)}.stat{padding:14px}.gauge-caption{font-size:.62rem}}
+    @media(max-width:620px){.nav{min-height:60px}.hero{grid-template-columns:1fr;padding:36px 0 32px;gap:25px}.hero h1{font-size:4.35rem}.instrument{padding:14px 20px}.gauge{max-width:280px}.section-top{align-items:center}.stats{gap:6px;margin:17px 0}.stat{padding:10px 8px}.stat span,.stat small{font-size:.72rem}.stat strong{font-size:clamp(1rem,4.5vw,1.56rem)}.stat strong small{display:block;font-size:.65rem}.mode{font-size:.61rem}.entry{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}.iconbox{width:32px;height:32px}.entry b{font-size:.9rem}.entry small{font-size:.7rem}.footer small{font-size:.62rem}}
+    @media(max-width:390px){.frame{padding:0 15px}.button{padding:9px 11px}.section-top h2{font-size:1.8rem}.mode{letter-spacing:0}form .pair{grid-template-columns:1fr;gap:0}}
+    @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  </style>
+</head>
+<body>
+  <a class="a11y skip" href="#bitacora">Ir a la bitácora</a>
+  <header><div class="frame nav"><span class="signature"><span class="monogram" aria-hidden="true">JC</span> Javier Canseco</span><span class="mode"><i class="dot"></i> Portafolio de aplicaciones</span></div></header>
+  <main class="frame">
+    <section class="hero" aria-labelledby="title">
+      <div><p class="overline">Proyecto · Gestión vehicular</p><h1 id="title">Mi <em>Garaje</em></h1><h2>La bitácora del Malibú.</h2><p class="lead">¿Cuánto rinde un tanque y cuándo fue el último servicio? Esta aplicación reúne cargas de gasolina, kilometraje y mantenimiento en un solo historial.</p><div class="actions"><a class="button" href="#bitacora">Probar la bitácora <span aria-hidden="true">↓</span></a></div></div>
+      <div class="instrument"><div class="gauge-caption"><span>Rendimiento medio</span><span>Malibú / Demo</span></div>
+        <svg class="gauge" viewBox="0 0 300 155" aria-hidden="true" focusable="false">
+          <path class="track" d="M30 134 A120 120 0 0 1 270 134"/>
+          <path id="arc" class="fill" d="M30 134 A120 120 0 0 1 270 134" pathLength="100" stroke-dasharray="0 100"/>
+          <g id="gauge-ticks"></g><text x="34" y="152">0</text><text x="144" y="40">10</text><text x="251" y="152">20</text>
+          <g id="needle"><line class="needle" x1="150" y1="134" x2="62" y2="134"/><circle cx="150" cy="134" r="5" fill="#f1c77d"/></g>
+        </svg>
+        <p class="meter-value"><span id="efficiency">—</span><small>km/L</small></p><p>Calculado entre cargas de tanque lleno</p>
+      </div>
+    </section>
+    <section id="bitacora" class="demo" aria-labelledby="demo-title">
+      <div class="section-top"><div><p class="overline">Demostración interactiva</p><h2 id="demo-title">Bitácora del vehículo</h2></div><button class="button" type="button" id="new-record"><span aria-hidden="true">＋</span> Registrar</button></div>
+      <div class="stats"><div class="stat"><span>Odómetro</span><strong><b id="odometer">—</b> <small>km</small></strong></div><div class="stat"><span>Combustible</span><strong><b id="fuel-total">—</b> <small>MXN</small></strong></div><div class="stat"><span>Mantenimiento</span><strong><b id="service-total">—</b> <small>MXN</small></strong></div></div>
+      <div class="filters" role="group" aria-label="Filtrar movimientos"><button class="filter" type="button" data-filter="all" aria-pressed="true">Todos</button><button class="filter" type="button" data-filter="fuel" aria-pressed="false">Gasolina</button><button class="filter" type="button" data-filter="service" aria-pressed="false">Servicios</button></div>
+      <p class="notice" id="status" role="status"></p><ul class="history" id="history" aria-label="Movimientos"></ul>
+      <p class="hint" id="storage-hint">El vehículo y los importes son de ejemplo. Los registros de prueba se guardan en este navegador.</p>
+      <noscript><p>Activa JavaScript en tu navegador para usar la demostración.</p></noscript>
+    </section>
+  </main>
+  <footer class="frame"><div class="footer"><small>Javier Canseco · OJ Consulting</small><a href="https://github.com/OJConsulting">Perfil de GitHub ↗</a></div></footer>
+  <dialog id="editor" aria-labelledby="form-title"><form id="form">
+    <h2 id="form-title">Registrar movimiento</h2><p>Agrega un dato de prueba a la bitácora.</p>
+    <label>Tipo de movimiento<select name="kind"><option value="fuel">Carga de gasolina · tanque lleno</option><option value="service">Servicio de mantenimiento</option></select></label>
+    <div class="pair"><label>Fecha<input type="date" name="date" required></label><label>Odómetro (km)<input type="number" name="km" step="1" min="0" max="9999999" required></label></div>
+    <label id="litres-field">Litros cargados<input type="number" name="litres" step="0.01" min="0.01" max="200" required></label>
+    <label id="service-field" hidden>Nombre del servicio<input type="text" name="detail" maxlength="70" disabled placeholder="Ej. Cambio de aceite"></label>
+    <label>Importe pagado (MXN)<input type="number" name="amount" min="0.01" step="0.01" max="9999999" required></label>
+    <p id="form-error" class="error" role="alert"></p><div class="form-actions"><button class="button ghost" type="button" id="cancel">Cancelar</button><button class="button" type="submit">Guardar</button></div>
+  </form></dialog>
+  <script>
+    "use strict";
+    const key = "ojconsulting.portafolio.mi-garaje.demo.v1";
+    const byId = id => document.getElementById(id);
+    const numeric = new Intl.NumberFormat("es-MX", {maximumFractionDigits: 2});
+    const pesos = new Intl.NumberFormat("es-MX", {style: "currency", currency: "MXN", minimumFractionDigits: 0, maximumFractionDigits: 2});
+    const longDate = new Intl.DateTimeFormat("es-MX", {day:"numeric",month:"short",year:"numeric"});
+    const formatDate = date => [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+    function daysAgo(days) {
+      const date = new Date();
+      date.setDate(date.getDate() - days);
+      return formatDate(date);
+    }
+    function exampleRecords() {
+      return [
+        {kind:"fuel", date:daysAgo(17), km:75820, litres:28, amount:700},
+        {kind:"service", date:daysAgo(10), km:76015, detail:"Cambio de aceite y filtro", amount:920},
+        {kind:"fuel", date:daysAgo(7), km:76156, litres:28, amount:700},
+        {kind:"fuel", date:daysAgo(2), km:76481, litres:26, amount:650}
+      ];
+    }
+    function validRecord(row) {
+      if (!row || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) || !Number.isInteger(row.km) || row.km < 0) return false;
+      const date = new Date(row.date+"T12:00:00");
+      if (!Number.isFinite(date.getTime()) || formatDate(date)!==row.date || !Number.isFinite(row.amount) || row.amount<=0) return false;
+      if (row.kind === "fuel") return Number.isFinite(row.litres) && row.litres > 0;
+      return row.kind === "service" && typeof row.detail === "string" && row.detail.trim().length > 0;
+    }
+    function loadRecords() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(saved) && saved.length && saved.every(validRecord)) return saved;
+      } catch { /* La demo también funciona en memoria. */ }
+      return exampleRecords();
+    }
+    function persist() {
+      try {localStorage.setItem(key, JSON.stringify(records));}
+      catch {byId("storage-hint").textContent = "El vehículo y los importes son de ejemplo. Los cambios estarán disponibles mientras esta página permanezca abierta.";}
+    }
+    const order = (a,b) => a.km-b.km || a.date.localeCompare(b.date);
+    function statistics(rows) {
+      const fuel = rows.filter(row => row.kind==="fuel").sort(order);
+      const litres = fuel.slice(1).reduce((sum,row) => sum+row.litres, 0);
+      const km = fuel.length>1 ? fuel[fuel.length-1].km - fuel[0].km : 0;
+      return {
+        odometer:rows.reduce((high,row)=>Math.max(high,row.km),0),
+        fuel:rows.filter(row=>row.kind==="fuel").reduce((s,row)=>s+row.amount,0),
+        service:rows.filter(row=>row.kind==="service").reduce((s,row)=>s+row.amount,0),
+        efficiency:litres>0 ? km/litres : null
+      };
+    }
+    let records = loadRecords();
+    let filter = "all";
+    const form = byId("form"), fields = form.elements, dialog = byId("form").closest("dialog");
+    const icons = {
+      fuel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M3 20h12M5 10h8m3-6 4 4v8c0 3-4 3-4 0v-3c0-1-.7-2-2-2m4-5v3h2"/></svg>',
+      service:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.1a5.8 5.8 0 0 1-7 7.8L7 19.7a2.1 2.1 0 0 1-3-3l6.8-6.8a5.8 5.8 0 0 1 7.7-7l-3.3 3.3 2.4 2.3z"/></svg>'
+    };
+    function element(tag, value, className) {
+      const node = document.createElement(tag);
+      if (value!==undefined) node.textContent=value;
+      if (className) node.className=className;
+      return node;
+    }
+    function historyRow(row) {
+      const fuel = row.kind==="fuel";
+      const item = element("li",undefined,"entry");
+      const icon = element("span",undefined,"iconbox "+row.kind);
+      icon.innerHTML = icons[row.kind];
+      const title = element("div"), amount = element("div",undefined,"right");
+      title.append(element("b",fuel ? "Carga de gasolina" : row.detail),element("small",longDate.format(new Date(row.date+"T12:00:00")) + (fuel ? " · "+numeric.format(row.litres)+" L" : " · Servicio")));
+      amount.append(element("b",pesos.format(row.amount)),element("small",numeric.format(row.km)+" km"));
+      item.append(icon,title,amount);
+      return item;
+    }
+    function render() {
+      const stats=statistics(records);
+      byId("odometer").textContent=numeric.format(stats.odometer);
+      byId("fuel-total").textContent=pesos.format(stats.fuel);
+      byId("service-total").textContent=pesos.format(stats.service);
+      byId("efficiency").textContent=stats.efficiency===null ? "—" : stats.efficiency.toLocaleString("es-MX",{minimumFractionDigits:1,maximumFractionDigits:1});
+      const share=Math.max(0,Math.min(1,(stats.efficiency||0)/20));
+      byId("needle").setAttribute("transform","rotate("+180*share+" 150 134)");
+      document.querySelector(".gauge .fill").setAttribute("stroke-dasharray",(100*share)+" 100");
+      const visible=records.filter(row=>filter==="all" || row.kind===filter).sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km);
+      byId("history").replaceChildren(...visible.map(historyRow));
+      for (const button of document.querySelectorAll("[data-filter]")) button.setAttribute("aria-pressed",String(button.dataset.filter===filter));
+    }
+    const svgNS="http://www.w3.org/2000/svg";
+    function drawGauge() {
+      const gauge=document.querySelector(".gauge");
+      gauge.setAttribute("role","img");
+      gauge.setAttribute("aria-label","Indicador de rendimiento, de cero a veinte kilómetros por litro");
+      const ticks=byId("gauge-ticks");
+      for(let i=0;i<=20;i++){
+        const tick=document.createElementNS(svgNS,"line");
+        Object.entries({x1:39,y1:134,x2:i%5===0?47:43,y2:134,stroke:"#7c928d","stroke-width":1.3,transform:"rotate("+(i*9)+" 150 134)"}).forEach(([k,v])=>tick.setAttribute(k,v));
+        ticks.append(tick);
+      }
+      for(const name of ["track","fill"]){
+        const path=document.createElementNS(svgNS,"path");
+        path.setAttribute("class",name);path.setAttribute("d","M 30 134 A 120 120 0 0 1 270 134");path.setAttribute("pathLength","100");
+        gauge.insertBefore(path,ticks);
+      }
+    }
+    function toggleFields() {
+      const fuel=fields.kind.value==="fuel";
+      byId("litres-field").hidden=!fuel;fields.litres.disabled=!fuel;fields.litres.required=fuel;
+      byId("service-field").hidden=fuel;fields.detail.disabled=fuel;fields.detail.required=!fuel;
+      byId("form-error").textContent="";
+    }
+    byId("new-record").addEventListener("click",()=>{
+      form.reset();
+      fields.date.value=daysAgo(0);fields.date.max=daysAgo(0);
+      fields.km.placeholder=String(statistics(records).odometer);
+      toggleFields();dialog.showModal();
+    });
+    fields.kind.addEventListener("change",toggleFields);
+    byId("cancel").addEventListener("click",()=>dialog.close());
+    for(const button of document.querySelectorAll("[data-filter]")){
+      button.addEventListener("click",()=>{filter=button.dataset.filter;byId("status").textContent="";render();});
+    }
+    form.addEventListener("submit",event=>{
+      event.preventDefault();
+      const next={kind:fields.kind.value,date:fields.date.value,km:fields.km.valueAsNumber,amount:fields.amount.valueAsNumber};
+      if(next.kind==="fuel") next.litres=fields.litres.valueAsNumber;
+      else next.detail=fields.detail.value.trim();
+      const error=byId("form-error");
+      if(!validRecord(next)){error.textContent="Revisa los datos del movimiento.";return;}
+      const disorder=records.some(row=>(row.date<next.date && row.km>next.km)||(row.date>next.date && row.km<next.km));
+      if(disorder){error.textContent="El odómetro debe quedar entre las lecturas anteriores y posteriores a esa fecha.";return;}
+      if(next.kind==="fuel" && records.some(row=>row.kind==="fuel" && next.km===row.km)){
+        error.textContent="Ya hay una carga de tanque lleno con ese kilometraje.";return;
+      }
+      records=[...records,next];persist();filter="all";render();dialog.close();byId("status").textContent="Movimiento guardado en la bitácora de prueba.";
+    });
+    drawGauge();persist();render();
+  </script>
+</body>
+</html>
